@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>دليل المسلم</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#e9c766">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{color-scheme:light;--bg:#fffdf8;--card:#ffffff;--ink:#3a2f17;--mute:#6f6040;--main:#85600c;--on:#fff;--gold:#a67c1a;--line:#e8d7a6;--fs:18px}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -140,5 +144,6 @@ function draw(keep){
 let f=18;$("size").onclick=()=>{f=f>=24?16:f+2;document.documentElement.style.setProperty("--fs",f+"px")};
 draw();
 </script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
 </body>
 </html>
