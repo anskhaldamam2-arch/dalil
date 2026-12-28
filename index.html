@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل المسلم</title>
+<style>
+:root{color-scheme:light;--bg:#fffdf8;--card:#ffffff;--ink:#3a2f17;--mute:#6f6040;--main:#85600c;--on:#fff;--gold:#a67c1a;--line:#e8d7a6;--fs:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"Geeza Pro","Noto Naskh Arabic",Tahoma,sans-serif;font-size:var(--fs);line-height:1.9;padding-bottom:90px}
+header{background:var(--main);color:var(--on);padding:18px 16px;display:flex;justify-content:space-between;align-items:center;border-radius:0 0 50% 50%/0 0 22px 22px}
+h1{font-size:1.4em}h2{font-size:1.2em;color:var(--main);margin:14px 0 8px}
+main{max-width:640px;margin:auto;padding:12px 14px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 14px}
+button.on,button.go{background:var(--main);color:var(--on);border-color:var(--main)}
+button:disabled{opacity:.4;cursor:default}
+nav{position:fixed;bottom:0;inset-inline:0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:1px solid var(--line)}
+nav button{border:0;border-radius:0;padding:14px 2px;font-size:.85em}
+details,.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:bold}
+ul{padding-inline-start:22px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--gold)}
+.step{min-height:280px;text-align:center}
+.say{font-size:1.25em;color:var(--gold);margin-top:12px;line-height:2.2}
+.nav2{display:flex;justify-content:space-between;gap:8px}.nav2 button{flex:1}
+.count{font-size:3em;color:var(--gold);text-align:center}
+.mute{color:var(--mute);font-size:.85em}
+
+body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='%23c9a23f' stroke-opacity='.22'%3E%3Cpath d='M16 16h32v32H16zM32 9.4L54.6 32 32 54.6 9.4 32zM0 32h9.4M54.6 32H64M32 0v9.4M32 54.6V64'/%3E%3C/svg%3E")}
+header{background:linear-gradient(135deg,#fff6d8,#e9c766 45%,#fbeeb8 70%,#d4a93a);color:#3a2a05;border-bottom:4px double #8a6410;justify-content:space-between;box-shadow:0 4px 14px #a67c1a44}
+h1::before,h1::after{content:" ۞ ";color:#7a5607}
+h2{text-align:center}h2::before,h2::after{content:" ❖ ";color:#c9a23f;font-size:.7em}
+.box,details{border:1px solid #c9a23f;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4px #e8d7a6,0 3px 10px #a67c1a1f}
+.step{border-radius:90px 90px 14px 14px;padding-top:24px}
+button{border-color:#c9a23f}
+button.on,button.go{background:linear-gradient(135deg,#f6e3a1,#d4a93a);color:#3a2a05;border-color:#8a6410;font-weight:bold}
+nav{border-top:4px double #c9a23f}
+summary::marker{color:#a67c1a}
+</style>
+</head>
+<body>
+<header><h1>دليل المسلم</h1><button id="size" aria-label="تغيير حجم الخط">حجم الخط</button></header>
+<main id="app"></main>
+<nav id="nav"></nav>
+<script>
+const pillars=[
+["١. الشهادتان","أشهد أن لا إله إلا الله، وأشهد أن محمدًا رسول الله.","معناها: لا معبود بحق إلا الله، ومحمد ﷺ رسوله، تجب طاعته واتباعه. وهي أساس بقية الأركان."],
+["٢. إقامة الصلاة","خمس صلوات في اليوم والليلة.","الفجر ركعتان، الظهر أربع، العصر أربع، المغرب ثلاث، العشاء أربع."],
+["٣. إيتاء الزكاة","حق واجب في المال للمستحقين.","في النقود: ربع العشر (٢٫٥٪) إذا بلغ المال النصاب (ما يعادل نحو ٨٥ جرامًا من الذهب) ومضى عليه عام هجري. وللزروع والأنعام أحكام خاصة."],
+["٤. صوم رمضان","الإمساك عن المفطرات من طلوع الفجر إلى غروب الشمس بنية.","يُرخَّص للمريض والمسافر في الفطر مع القضاء، وللعاجز عجزًا دائمًا الفدية. والحائض والنفساء تفطران وتقضيان."],
+["٥. حج البيت","مرة في العمر لمن استطاع إليه سبيلًا.","أبرز أعماله: الإحرام، الوقوف بعرفة، طواف الإفاضة، السعي بين الصفا والمروة."]];
+const wudu=[
+["النية والتسمية","انوِ الوضوء بقلبك، دون تلفظ.","بِسْمِ اللَّهِ"],
+["غسل الكفين","اغسل كفيك ثلاث مرات مع تخليل الأصابع."],
+["المضمضة","أدخل الماء في فمك وحرّكه ثم أخرجه، ثلاثًا."],
+["الاستنشاق والاستنثار","استنشق الماء بأنفك ثم أخرجه، ثلاثًا. ولا تبالغ إن كنت صائمًا."],
+["غسل الوجه","من منابت الشعر إلى أسفل الذقن، ومن الأذن إلى الأذن، ثلاثًا."],
+["غسل اليدين إلى المرفقين","من أطراف الأصابع حتى المرفقين مع إدخالهما، اليمنى ثلاثًا ثم اليسرى ثلاثًا."],
+["مسح الرأس","امسح رأسك بيديك المبلولتين من المقدمة إلى القفا ثم عُد، مرة واحدة."],
+["مسح الأذنين","السبابتان داخل الأذنين والإبهامان خلفهما، مرة واحدة."],
+["غسل الرجلين إلى الكعبين","مع إدخال الكعبين وتخليل الأصابع، اليمنى ثلاثًا ثم اليسرى ثلاثًا."],
+["الدعاء بعد الوضوء","قل بعد الفراغ:","أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ"]];
+const fatiha="بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ۝ الرَّحْمَٰنِ الرَّحِيمِ ۝ مَالِكِ يَوْمِ الدِّينِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ۝ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ۝ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ";
+const tash="التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ، السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ، السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ، أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ";
+const ibr="اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ، اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ";
+const prayers=[["الفجر",2],["الظهر",4],["العصر",4],["المغرب",3],["العشاء",4]];
+function salah(n){
+ const s=[["الاستعداد","تأكد من دخول الوقت والطهارة وستر العورة، واستقبل القبلة، وانوِ الصلاة بقلبك."],
+ ["تكبيرة الإحرام","ارفع يديك حذو منكبيك أو أذنيك ثم ضع اليمنى على اليسرى.","اللَّهُ أَكْبَرُ"],
+ ["دعاء الاستفتاح","سُنّة، تقوله سرًّا.","سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، وَتَبَارَكَ اسْمُكَ، وَتَعَالَى جَدُّكَ، وَلَا إِلَٰهَ غَيْرُكَ"]];
+ for(let r=1;r<=n;r++){
+  const h="الركعة "+r+": ";
+  s.push([h+"الفاتحة",r==1?"استعذ بالله ثم اقرأ الفاتحة.":"اقرأ الفاتحة.",fatiha]);
+  if(r<=2)s.push([h+"سورة بعد الفاتحة","اقرأ ما تيسر من القرآن، مثل سورة الإخلاص.","قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ"]);
+  s.push([h+"الركوع","كبّر واركع، ظهرك مستوٍ ويداك على ركبتيك، واطمئن.","سُبْحَانَ رَبِّيَ الْعَظِيمِ (ثلاثًا)"],
+  [h+"الرفع من الركوع","ارفع حتى تعتدل قائمًا.","سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ، رَبَّنَا وَلَكَ الْحَمْدُ"],
+  [h+"السجدة الأولى","على سبعة أعظم: الجبهة مع الأنف، الكفين، الركبتين، وأطراف القدمين.","سُبْحَانَ رَبِّيَ الْأَعْلَى (ثلاثًا)"],
+  [h+"الجلوس بين السجدتين","كبّر واجلس مطمئنًا.","رَبِّ اغْفِرْ لِي"],
+  [h+"السجدة الثانية","كبّر واسجد كالأولى.","سُبْحَانَ رَبِّيَ الْأَعْلَى (ثلاثًا)"]);
+  if(r==2&&n>2)s.push(["التشهد الأول","اجلس وأشر بالسبابة، ثم قم مكبّرًا للركعة الثالثة.",tash]);
+  if(r==n)s.push(["التشهد الأخير","اجلس واقرأ التشهد.",tash],["الصلاة الإبراهيمية","بعد التشهد، ثم ادعُ بما شئت.",ibr],["التسليم","التفت يمينًا ثم يسارًا.","السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ"]);
+ }
+ return s;
+}
+const quiz=[["كم عدد أركان الإسلام؟",["أربعة","خمسة","ستة"],1],["ما الذي يأتي بعد غسل الوجه في الوضوء؟",["غسل اليدين إلى المرفقين","مسح الرأس","غسل الرجلين"],0],["كم ركعة صلاة المغرب؟",["اثنتان","أربع","ثلاث"],2],["كم مرة يُمسح الرأس؟",["مرة","مرتين","ثلاثًا"],0],["بماذا تبدأ الصلاة؟",["بالفاتحة","بتكبيرة الإحرام","بالركوع"],1]];
+let tab=0,i=0,p=0,q=0,score=0,picked=null,tas=0;
+const $=id=>document.getElementById(id),tabs=["الأركان","الوضوء","الصلاة","اختبر نفسك"];
+const list=a=>"<ul>"+a.map(x=>"<li>"+x+"</li>").join("")+"</ul>";
+
+const G='var(--gold)';
+const ln=(d,c="currentColor",w=9)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const dot=(x,y,r,c="currentColor")=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+const drop=(x,y)=>`<path d="M${x} ${y}q-7 10 0 13q7-3 0-13z" fill="var(--main)"/>`;
+const svg=(b,t)=>`<svg viewBox="0 0 160 160" width="170" height="170" role="img" aria-label="رسم توضيحي: ${t}">${b}</svg>`;
+const poses={
+ stand:dot(80,28,13)+ln("M80 48V98M80 98L74 144H60M80 98L86 144H72M80 56L68 74L84 80"),
+ rise:dot(80,28,13)+ln("M80 48V98M80 98L74 144H60M80 98L86 144H72M80 56L78 102"),
+ takbir:dot(80,30,13)+ln("M80 50V98M80 98L68 144M80 98L92 144M80 58L54 66L56 36M80 58L106 66L104 36"),
+ ruku:dot(38,70,13)+ln("M56 74L108 76L106 112L108 144H92M66 76L86 108"),
+ sujud:dot(36,129,13)+ln("M54 122L96 98L86 140H122M58 122L54 141H40"),
+ sit:dot(74,54,13)+ln("M78 72L86 118L54 134L112 140M78 84L62 118"),
+ taslim:dot(80,40,13)+ln("M80 60V112M80 112L44 136H116L80 112M80 70L60 108M80 70L100 108")+ln("M50 30q-20 10 0 22M50 52l-1-10M50 52l-10 1",G,4)+ln("M110 30q20 10 0 22M110 52l1-10M110 52l10 1",G,4)};
+function pose(t){
+ const k=/تكبيرة/.test(t)?"takbir":/الرفع|الاستعداد/.test(t)?"rise":/الركوع/.test(t)?"ruku":/السجدة/.test(t)?"sujud":/التسليم/.test(t)?"taslim":/الجلوس|التشهد|الإبراهيمية/.test(t)?"sit":"stand";
+ return svg(ln("M16 150H144","var(--line)",4)+poses[k],t);
+}
+const head=dot(80,80,52,"var(--line)")+dot(62,68,5)+dot(98,68,5)+ln("M80 72L74 94H84","currentColor",4)+ln("M64 110q16 10 32 0","currentColor",4);
+const body=dot(80,24,15,"var(--line)")+ln("M80 46V94M80 94L68 144H56M80 94L92 144H104M80 52L54 78L44 104M80 52L106 78L116 104","var(--line)",11);
+const wpics=[
+ ()=>dot(80,80,56,"var(--line)")+`<path d="M80 110C40 84 52 52 80 70C108 52 120 84 80 110Z" fill="${G}"/>`,
+ ()=>body+dot(44,104,10,G)+dot(116,104,10,G)+drop(44,122)+drop(116,122),
+ ()=>head+ln("M64 110q16 14 32 0",G,8)+drop(80,126),
+ ()=>head+ln("M80 72L74 94H86",G,8)+drop(80,100),
+ ()=>dot(80,80,52,G)+dot(62,68,5)+dot(98,68,5)+ln("M80 72L74 94H84M64 110q16 10 32 0","currentColor",4)+drop(20,60)+drop(140,60),
+ ()=>body+ln("M54 78L44 104M106 78L116 104",G,13)+drop(40,120)+drop(120,120),
+ ()=>head+ln("M36 54Q80 6 124 54",G,14)+ln("M56 14H102M102 14l-9-7M102 14l-9 7",G,4),
+ ()=>head+dot(25,80,11,G)+dot(135,80,11,G),
+ ()=>body+ln("M70 134L68 144H56M90 134L92 144H104",G,14)+drop(40,126)+drop(120,126),
+ ()=>dot(80,80,56,"var(--line)")+ln("M52 82L72 102L110 60",G,12)];
+function stepper(s){const x=s[i];const pic=tab==1?svg(wpics[i](),x[0]):pose(x[0]);return `<p class="mute">الخطوة ${i+1} من ${s.length}</p><div class="bar"><i style="width:${(i+1)/s.length*100}%"></i></div>
+<div class="box step" aria-live="polite">${pic}<h2>${x[0]}</h2><p>${x[1]}</p>${x[2]?`<p class="say">${x[2]}</p>`:""}</div>
+<div class="nav2"><button onclick="go(-1)" ${i?"":"disabled"}>السابق</button>${i<s.length-1?'<button class="go" onclick="go(1)">التالي</button>':'<button class="go" onclick="i=0;draw()">إعادة من البداية</button>'}</div>`}
+const views=[
+()=>"<h2>أركان الإسلام الخمسة</h2>"+pillars.map(a=>`<details><summary>${a[0]}</summary><p>${a[1]}</p><p class="mute">${a[2]}</p></details>`).join(""),
+()=>"<h2>صفة الوضوء</h2>"+stepper(wudu)+"<h2>نواقض الوضوء</h2><details><summary>عرض النواقض</summary>"+list(["الخارج من السبيلين (بول، غائط، ريح).","النوم العميق.","زوال العقل بإغماء ونحوه."])+"<p class='mute'>وهناك مسائل اختلف فيها الفقهاء، كلمس العورة وأكل لحم الإبل.</p></details>",
+()=>`<h2>صفة الصلاة</h2><div class="row">${prayers.map((a,k)=>`<button class="${k==p?"on":""}" onclick="p=${k};i=0;draw()">${a[0]} (${a[1]})</button>`).join("")}</div>`+stepper(salah(prayers[p][1]))+
+"<h2>أحكام مهمة</h2><details><summary>شروط الصلاة</summary>"+list(["الإسلام والعقل والتمييز.","دخول الوقت.","الطهارة من الحدث والنجاسة.","ستر العورة.","استقبال القبلة.","النية."])+"</details><details><summary>مبطلات الصلاة</summary>"+list(["الكلام عمدًا.","الأكل أو الشرب.","الضحك بصوت.","الحركة الكثيرة المتوالية لغير حاجة.","انتقاض الوضوء.","ترك ركن أو شرط عمدًا."])+"</details><details><summary>الأذكار بعد الصلاة</summary><p>أستغفر الله (ثلاثًا)، ثم: سبحان الله ٣٣، الحمد لله ٣٣، الله أكبر ٣٣.</p><div class='count'>"+tas+"</div><div class='nav2'><button class='go' onclick='tas++;draw(true)'>سبّح</button><button onclick='tas=0;draw(true)'>تصفير</button></div></details>",
+()=>{if(q==quiz.length)return `<div class="box"><h2>نتيجتك</h2><div class="count">${score} / ${quiz.length}</div><button class="go" onclick="q=score=0;picked=null;draw()">إعادة الاختبار</button></div>`;
+const a=quiz[q];return `<h2>السؤال ${q+1}</h2><div class="box"><p>${a[0]}</p><div class="row">${a[1].map((o,k)=>`<button onclick="answer(${k})" ${picked===null?"":"disabled"}>${o}</button>`).join("")}</div>${picked===null?"":`<p>${picked==a[2]?"✅ إجابة صحيحة":"❌ الصحيح: "+a[1][a[2]]}</p><button class="go" onclick="q++;picked=null;draw()">التالي</button>`}</div>`}];
+function go(d){i+=d;draw()}
+function answer(k){picked=k;if(k==quiz[q][2])score++;draw()}
+function draw(keep){
+ const open=keep?[...document.querySelectorAll("details")].map(d=>d.open):[];
+ $("app").innerHTML=views[tab]()+(tab==1||tab==2?'<p class="mute">بعض السنن والتفاصيل تختلف بين المذاهب؛ ارجع إلى عالم تثق به.</p>':"");
+ document.querySelectorAll("details").forEach((d,k)=>d.open=!!open[k]);
+ $("nav").innerHTML=tabs.map((t,k)=>`<button class="${k==tab?"on":""}" onclick="tab=${k};i=0;draw();scrollTo(0,0)">${t}</button>`).join("");
+}
+let f=18;$("size").onclick=()=>{f=f>=24?16:f+2;document.documentElement.style.setProperty("--fs",f+"px")};
+draw();
+</script>
+</body>
+</html>
